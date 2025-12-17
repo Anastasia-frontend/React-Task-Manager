@@ -1,5 +1,5 @@
-const connectDB = require('./connect');
-const Stage = require('../models/Stage');
+const connectDB = require('./connect.cjs');
+const Stage = require('../models/Stage.cjs');
 
 const initializeStorage = async () => {
   await connectDB(process.env.MONGO_URI);
@@ -15,3 +15,4 @@ const initializeStorage = async () => {
 };
 
 module.exports = initializeStorage;
+

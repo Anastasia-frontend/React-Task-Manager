@@ -13,3 +13,4 @@ const StageSchema = new mongoose.Schema({
 });
 
 module.exports = mongoose.model('Stage', StageSchema);
+

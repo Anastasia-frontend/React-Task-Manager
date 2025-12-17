@@ -1,4 +1,4 @@
-const { CustomAPIError } = require('../errors/custom-error');
+const { CustomAPIError } = require('../errors/custom-error.cjs');
 const errorHandler = (err, req, res, next) => {
   if (err instanceof CustomAPIError) {
     return res.status(err.statusCode).json({ message: err.message })
@@ -7,3 +7,4 @@ const errorHandler = (err, req, res, next) => {
 };
 
 module.exports = errorHandler;
+

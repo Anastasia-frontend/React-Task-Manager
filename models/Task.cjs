@@ -1,11 +1,11 @@
-const { createCustomError } = require('../errors/custom-error');
+const { createCustomError } = require('../errors/custom-error.cjs');
 const mongoose = require('mongoose');
 
 const TaskSchema = new mongoose.Schema({
   title: {
     type: String,
     required: [true, 'must provide title'],
-    maxlength: [20, 'ешеду can not be more than 20 characters'],
+    maxlength: [20, 'Title can not be more than 20 characters'],
   },
   value: {
     type: String,
@@ -14,8 +14,9 @@ const TaskSchema = new mongoose.Schema({
     maxlength: [400, 'name can not be more than 400 characters'],
   },
   stage: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Stage',
+    type: String,
+    enum: ['ready', 'progress', 'review', 'done'],
+    default: 'ready',
     required: [true, 'must provide stage']
   },
   creationDate: {
@@ -46,3 +47,4 @@ const TaskSchema = new mongoose.Schema({
   });
 
 module.exports = mongoose.model('Task', TaskSchema);
+
